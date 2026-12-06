@@ -379,4 +379,6 @@ if __name__ == "__main__":
     print("Upload folder:", UPLOAD_DIR)
     print("===============================\n")
 
-    app.run(debug=True)
+    # Render ke liye naya code yahan hai:
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
