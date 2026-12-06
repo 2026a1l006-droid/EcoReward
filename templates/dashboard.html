@@ -1,22 +1,162 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>EcoReward - Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f7f1;
+            color: #243b2a;
+        }
+
+        .dashboard-header {
+            background: #176b3a;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #c9f7d5;
+        }
+
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(135deg, #176b3a, #45a66a);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .dashboard-card h3 {
+            color: #176b3a;
+            margin-bottom: 15px;
+        }
+
+        .points {
+            font-size: 35px;
+            font-weight: bold;
+            color: #249653;
+            margin: 12px 0;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: #218747;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard-btn:hover {
+            background: #125d30;
+        }
+
+        .dashboard-info {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            line-height: 2;
+        }
+
+        .dashboard-info h2 {
+            color: #176b3a;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            background: #176b3a;
+            color: white;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="dashboard-header">
     <h2>🌱 EcoReward</h2>
-   <nav>
-    <a href="{{ url_for('dashboard') }}">Dashboard</a>
-    <a href="{{ url_for('report_waste') }}">Report Waste</a>
-    <a href="{{ url_for('my_reports') }}">My Reports</a>
-    <a href="{{ url_for('logout') }}">Logout</a>
-</nav>
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('report_waste') }}">Report Waste</a>
+        <a href="{{ url_for('my_reports') }}">My Reports</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
 </header>
 
 <main class="dashboard-container">
@@ -30,22 +170,30 @@
 
         <div class="dashboard-card">
             <h3>🌿 Your Eco Points</h3>
-            <h2>10+</h2>
-            <p>Demo reward points</p>
+
+            <div class="points">
+                {{ points }}
+            </div>
+
+            <p>Your earned reward points.</p>
         </div>
 
         <div class="dashboard-card">
             <h3>📸 Report Waste</h3>
-            <p>Help keep your city clean.</p>
-            <a href="{{ url_for('report') }}" class="dashboard-btn">
+            <p>Capture or upload a photograph of waste in your area.</p>
+
+            <a href="{{ url_for('report_waste') }}"
+               class="dashboard-btn">
                 Submit Report
             </a>
         </div>
 
         <div class="dashboard-card">
             <h3>📋 My Reports</h3>
-            <p>Check your submitted reports.</p>
-            <a href="{{ url_for('my_reports') }}" class="dashboard-btn">
+            <p>View your submitted waste reports.</p>
+
+            <a href="{{ url_for('my_reports') }}"
+               class="dashboard-btn">
                 View Reports
             </a>
         </div>
@@ -53,11 +201,13 @@
     </section>
 
     <section class="dashboard-info">
-        <h2>How EcoReward Works</h2>
+        <h2>🌍 How EcoReward Works</h2>
+
         <p>1. Capture or upload a waste photograph.</p>
         <p>2. Submit your waste report.</p>
-        <p>3. Your report remains pending until reviewed.</p>
-        <p>4. Earn demo points through the available reward feature.</p>
+        <p>3. Your report is reviewed.</p>
+        <p>4. Earn EcoPoints for accepted reports.</p>
+        <p>5. Use your points through available rewards.</p>
     </section>
 
 </main>
